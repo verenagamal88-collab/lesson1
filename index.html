@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>إفريقيا مركز العالم</title>
+
+<style>
+body{
+  font-family:Tahoma;
+  background:linear-gradient(#1d976c,#93f9b9);
+  direction:rtl;
+  text-align:center;
+}
+.box{
+  max-width:650px;
+  margin:30px auto;
+  background:#fff;
+  padding:20px;
+  border-radius:15px;
+}
+button{
+  width:100%;
+  margin:6px 0;
+  padding:10px;
+  border:none;
+  border-radius:10px;
+  background:#1d976c;
+  color:#fff;
+  font-size:16px;
+  cursor:pointer;
+}
+.badge{
+  display:none;
+  font-size:22px;
+  margin-top:15px;
+}
+</style>
+</head>
+
+<body>
+<div class="box">
+  <h2>🌍 إفريقيا مركز العالم</h2>
+  <p>أجب عن الأسئلة – لديك 5 محاولات يوميًا</p>
+
+  ⭐ النقاط: <span id="score">0</span> |
+  ❤️ المحاولات: <span id="tries">5</span>
+
+  <h3 id="q"></h3>
+  <div id="answers"></div>
+
+  <div class="badge" id="badge">🛡️ درع الجغرافي المتميز</div>
+</div>
+
+<script>
+const questions = [
+ {q:"لماذا تُعد إفريقيا مركز العالم قديمًا؟",
+  a:["لتوسطها القارات","لبرودة مناخها","لكثرة الجبال"],c:0},
+ {q:"أي قارات تحيط بإفريقيا؟",
+  a:["آسيا وأوروبا","أستراليا","أمريكا الشمالية"],c:0},
+ {q:"ما البحر شمال إفريقيا؟",
+  a:["الأحمر","المتوسط","العربي"],c:1},
+ {q:"ما المحيط غرب إفريقيا؟",
+  a:["الهندي","الهادئ","الأطلسي"],c:2},
+ {q:"لماذا كانت إفريقيا مهمة للتجارة؟",
+  a:["لموقعها المتوسط","لبرودتها","لقلة السكان"],c:0}
+];
+
+const today = new Date().toDateString();
+if(localStorage.getItem("africaDay") !== today){
+  localStorage.setItem("africaDay", today);
+  localStorage.setItem("africaTries", 5);
+}
+
+let tries = +localStorage.getItem("africaTries");
+let score = 0;
+let index = 0;
+
+document.getElementById("tries").innerText = tries;
+
+function loadQuestion(){
+  if(index >= questions.length){
+    document.getElementById("badge").style.display="block";
+    return;
+  }
+  const q = questions[index];
+  document.getElementById("q").innerText = q.q;
+  const div = document.getElementById("answers");
+  div.innerHTML="";
+  q.a.forEach((ans,i)=>{
+    const b=document.createElement("button");
+    b.innerText=ans;
+    b.onclick=()=>checkAnswer(i);
+    div.appendChild(b);
+  });
+}
+
+function checkAnswer(i){
+  if(tries<=0){
+    alert("انتهت محاولات اليوم");
+    return;
+  }
+  if(i === questions[index].c){
+    score += 10;
+    index++;
+    document.getElementById("score").innerText = score;
+    loadQuestion();
+  }else{
+    tries--;
+    localStorage.setItem("africaTries", tries);
+    document.getElementById("tries").innerText = tries;
+  }
+}
+
+loadQuestion();
+</script>
+</body>
+</html>
